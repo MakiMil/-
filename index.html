@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Заметки</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title" id="headerTitle">📝 Мои заметки</h1>
+            <button class="header-btn" id="notificationBtn" title="Уведомления">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span class="notification-badge" id="notificationBadge">0</span>
+            </button>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="notes">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <defs>
+                        <linearGradient id="noteIconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#0099cc"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" 
+                          fill="url(#noteIconGradient)" opacity="0.2"/>
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" 
+                          stroke="url(#noteIconGradient)" stroke-width="2" fill="none"/>
+                    <path d="M14 2v6a2 2 0 0 0 2 2h6" 
+                          stroke="url(#noteIconGradient)" stroke-width="2" fill="none"/>
+                    <line x1="16" y1="13" x2="8" y2="13" 
+                          stroke="url(#noteIconGradient)" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="16" y1="17" x2="8" y2="17" 
+                          stroke="url(#noteIconGradient)" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="10" y1="9" x2="8" y2="9" 
+                          stroke="url(#noteIconGradient)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Заметки
+            </button>
+            <button class="tab-btn" data-tab="calendar">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <defs>
+                        <linearGradient id="calendarIconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff00cc"/>
+                            <stop offset="100%" style="stop-color:#ff6600"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="3" y="4" width="18" height="18" rx="3" 
+                          fill="url(#calendarIconGradient)" opacity="0.15"/>
+                    <rect x="3" y="4" width="18" height="18" rx="3" 
+                          stroke="url(#calendarIconGradient)" stroke-width="2"/>
+                    <line x1="3" y1="10" x2="21" y2="10" 
+                          stroke="url(#calendarIconGradient)" stroke-width="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6" 
+                          stroke="url(#calendarIconGradient)" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="8" y1="2" x2="8" y2="6" 
+                          stroke="url(#calendarIconGradient)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="12" cy="14" r="2" 
+                            fill="url(#calendarIconGradient)" opacity="0.6"/>
+                </svg>
+                Календарь
+            </button>
+        </div>
+
+        <!-- Notes Tab -->
+        <div class="tab-content active" id="notesTab">
+            <!-- Search -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Поиск заметок...">
+                </div>
+            </div>
+
+            <!-- Notes List -->
+            <div class="notes-container" id="notesContainer">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📭</div>
+                    <h3>Нет заметок</h3>
+                    <p>Создайте свою первую заметку</p>
+                </div>
+                <div class="notes-list" id="notesList"></div>
+            </div>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div class="tab-content" id="calendarTab">
+            <div class="calendar-card glass">
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prevMonth">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <h2 class="calendar-title" id="calendarTitle">Январь 2025</h2>
+                    <button class="calendar-nav" id="nextMonth">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="calendar-weekdays">
+                    <div class="weekday">Пн</div>
+                    <div class="weekday">Вт</div>
+                    <div class="weekday">Ср</div>
+                    <div class="weekday">Чт</div>
+                    <div class="weekday">Пт</div>
+                    <div class="weekday weekend">Сб</div>
+                    <div class="weekday weekend">Вс</div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+            
+            <!-- Today's Reminders Section -->
+            <div class="day-notes-section glass" id="dayNotesSection">
+                <div class="day-notes-header">
+                    <div class="day-notes-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span id="dayNotesTitle">Сегодня</span>
+                    </div>
+                    <span class="day-notes-count" id="dayNotesCount">0</span>
+                </div>
+                <div class="day-notes-list" id="dayNotesList">
+                    <div class="no-day-notes">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                        </svg>
+                        <p>Нет напоминаний на сегодня</p>
+                    </div>
+                </div>
+                <button class="btn-add-day-note" id="addDayNoteBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Добавить напоминание
+                </button>
+            </div>
+        </div>
+
+        <!-- FAB Button -->
+        <button class="fab" id="addNoteBtn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+        </button>
+
+        <!-- Note Modal -->
+        <div class="modal-overlay" id="noteModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Новая заметка</h2>
+                    <button class="modal-close" id="closeModal">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="noteTitle" class="note-title-input" placeholder="Заголовок">
+                    <textarea id="noteContent" class="note-content-input" placeholder="Текст заметки..."></textarea>
+                    
+                    <div class="reminder-section">
+                        <div class="reminder-toggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                            <span>Напоминание</span>
+                            <label class="switch">
+                                <input type="checkbox" id="reminderToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="reminder-datetime" id="reminderDatetime">
+                            <input type="datetime-local" id="reminderTime" class="datetime-input">
+                        </div>
+                    </div>
+
+                    <div class="color-picker">
+                        <span class="color-label">Цвет:</span>
+                        <div class="colors">
+                            <button class="color-btn active" data-color="#ffffff"></button>
+                            <button class="color-btn" data-color="#fef3c7"></button>
+                            <button class="color-btn" data-color="#dbeafe"></button>
+                            <button class="color-btn" data-color="#dcfce7"></button>
+                            <button class="color-btn" data-color="#fce7f3"></button>
+                            <button class="color-btn" data-color="#f3e8ff"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-delete" id="deleteNoteBtn" style="display: none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                    </button>
+                    <button class="btn-save" id="saveNoteBtn">Сохранить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reminder Modal (from Calendar) -->
+        <div class="modal-overlay" id="reminderModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 id="reminderModalTitle">📅 Напоминание</h2>
+                    <button class="modal-close" id="closeReminderModal">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="selected-date-display" id="selectedDateDisplay">
+                        📅 Дата не выбрана
+                    </div>
+                    <input type="text" id="reminderTitle" class="note-title-input" placeholder="Что нужно сделать?">
+                    <textarea id="reminderContent" class="note-content-input" placeholder="Подробности (куда, как, что взять...)"></textarea>
+                    
+                    <div class="reminder-time-section">
+                        <label class="time-label">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                            Время напоминания:
+                        </label>
+                        <input type="time" id="reminderTimeOnly" class="time-input" value="09:00">
+                    </div>
+
+                    <div class="color-picker">
+                        <span class="color-label">Цвет:</span>
+                        <div class="colors">
+                            <button class="color-btn-rem active" data-color="#fef3c7"></button>
+                            <button class="color-btn-rem" data-color="#dbeafe"></button>
+                            <button class="color-btn-rem" data-color="#dcfce7"></button>
+                            <button class="color-btn-rem" data-color="#fce7f3"></button>
+                            <button class="color-btn-rem" data-color="#f3e8ff"></button>
+                            <button class="color-btn-rem" data-color="#ffedd5"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-delete" id="deleteReminderBtn" style="display: none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                    </button>
+                    <button class="btn-save" id="saveReminderBtn">Сохранить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day Details Modal -->
+        <div class="modal-overlay" id="dayDetailsModal">
+            <div class="modal day-details-modal">
+                <div class="modal-header">
+                    <h2 id="dayDetailsTitle">📅 Детали дня</h2>
+                    <button class="modal-close" id="closeDayDetails">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="day-reminders-list" id="dayRemindersList"></div>
+                    <button class="btn-add-reminder" id="addReminderFromDay">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Добавить напоминание
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Modal -->
+        <div class="modal-overlay" id="notificationsModal">
+            <div class="modal notifications-modal">
+                <div class="modal-header">
+                    <h2>🔔 Напоминания</h2>
+                    <button class="modal-close" id="closeNotifications">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="notifications-list" id="notificationsList">
+                        <p class="no-notifications">Нет активных напоминаний</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
